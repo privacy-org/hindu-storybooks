@@ -2463,6 +2463,31 @@
    ]
   },
   {
+   "id": "gods",
+   "title_hi": "देवों से पहले के भी देव",
+   "title_en": "Gods Before Gods",
+   "books": [
+    {
+     "title_hi": "इंद्र — स्वर्ग के राजा की कहानी",
+     "title_en": "Indra — Story of the King of Svarga",
+     "desc_hi": "पहली पुस्तक: पुराण-युग से पहले के देवता। इंद्र की उत्पत्ति, ख़ज़ाने, कर्म, दोष, महाकाव्य — और आज के इंद्र। कॉमिक-शैली का आवरण, अंदर श्रृंखला-पृष्ठ।",
+     "desc_en": "Book One: the older gods before the Puranic age. Indra's origin, treasures, deeds, flaws, epics — and Indra today. Comic-book cover, series page inside.",
+     "meta_hi": "21 पृष्ठ · प्रकाशित 30 अक्तूबर 2026 · संस्करण 3",
+     "meta_en": "21 pages · Published 30 Oct 2026 · Version 3",
+     "pdf": "books/indra-v2.pdf",
+     "status": "published",
+     "version": "3",
+     "published": "2026-10-30",
+     "sha256": "8b526c4b3a4df87762ed10865cc2d2926bc10e37155410b7f8355f0a4b85ef0d",
+     "reflowable": "reflowable/indra-v2.html",
+     "reflowable_sha256": "e080b90ce4d70dd771e72d4549c80309ac7ed21a66b7678e879766b93e2efeed",
+     "reflowable_en": "reflowable-en/indra-v2.html",
+     "reflowable_en_sha256": "b3770880f52e3beae876bdb24fc4f275c303abb4f8a63a18798e1eeb31c93d0f",
+     "painting": "images/paintings/indra.jpg"
+    }
+   ]
+  },
+  {
    "id": "sikh-gurus",
    "title_hi": "सिख गुरु",
    "title_en": "Sikh Gurus",
@@ -2905,31 +2930,6 @@
      "reflowable_en": "reflowable-en/islam-teachings.html",
      "reflowable_en_sha256": "c25050c5f9c3815d7c65a5839ffdc12e788f9b208ffcc8b90304f533cf09fa0a",
      "painting": "images/paintings/islam-teachings.jpg"
-    }
-   ]
-  },
-  {
-   "id": "gods",
-   "title_hi": "देवों से पहले के भी देव",
-   "title_en": "Gods Before Gods",
-   "books": [
-    {
-     "title_hi": "इंद्र — स्वर्ग के राजा की कहानी",
-     "title_en": "Indra — Story of the King of Svarga",
-     "desc_hi": "पहली पुस्तक: पुराण-युग से पहले के देवता। इंद्र की उत्पत्ति, ख़ज़ाने, कर्म, दोष, महाकाव्य — और आज के इंद्र। कॉमिक-शैली का आवरण, अंदर श्रृंखला-पृष्ठ।",
-     "desc_en": "Book One: the older gods before the Puranic age. Indra's origin, treasures, deeds, flaws, epics — and Indra today. Comic-book cover, series page inside.",
-     "meta_hi": "21 पृष्ठ · प्रकाशित 30 अक्तूबर 2026 · संस्करण 3",
-     "meta_en": "21 pages · Published 30 Oct 2026 · Version 3",
-     "pdf": "books/indra-v2.pdf",
-     "status": "published",
-     "version": "3",
-     "published": "2026-10-30",
-     "sha256": "8b526c4b3a4df87762ed10865cc2d2926bc10e37155410b7f8355f0a4b85ef0d",
-     "reflowable": "reflowable/indra-v2.html",
-     "reflowable_sha256": "e080b90ce4d70dd771e72d4549c80309ac7ed21a66b7678e879766b93e2efeed",
-     "reflowable_en": "reflowable-en/indra-v2.html",
-     "reflowable_en_sha256": "b3770880f52e3beae876bdb24fc4f275c303abb4f8a63a18798e1eeb31c93d0f",
-     "painting": "images/paintings/indra.jpg"
     }
    ]
   },
