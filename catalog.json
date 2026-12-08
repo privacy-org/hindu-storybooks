@@ -2477,6 +2477,24 @@
      "reflowable_en": "reflowable-en/panjurli-tulunadu.html",
      "reflowable_en_sha256": "5dd780536e7b3f0c166532f42ab89caec28a0a303239c1e97d75470b0833a7f4",
      "painting": "images/paintings/panjurli-tulunadu.jpg"
+    },
+    {
+     "title_hi": "कवि कालिदास — मूर्ख से महाकवि",
+     "title_en": "Kalidasa — From Fool to the Great Poet",
+     "desc_hi": "मूर्ख से महाकवि तक का रास्ता — काली के आशीर्वाद से कवि बने कालिदास की कथा, और उनकी अमर रचनाएँ: शकुंतला, मेघदूत, रघुवंश।",
+     "desc_en": "The road from fool to great poet — Kalidasa’s story, from Kali’s blessing to his immortal works: Shakuntala, Meghaduta, Raghuvamsa.",
+     "meta_hi": "28 पृष्ठ · प्रकाशित 7 दिसंबर 2026 · संस्करण 1",
+     "meta_en": "28 pages · Published 7 Dec 2026 · Version 1",
+     "pdf": "books/kavi-kalidasa-everyday-hindi.pdf",
+     "status": "published",
+     "version": "1",
+     "published": "2026-12-07",
+     "sha256": "a39352468c44b1771e90ee0a92068136d51f825b91a075e85aa2ab4ab3f4b71f",
+     "reflowable": "reflowable/kavi-kalidasa.html",
+     "reflowable_sha256": "72cf611492009d87ba4dda97e075f7f2a2dbf9902f6550f6319ca6360fc6bc44",
+     "reflowable_en": "reflowable-en/kavi-kalidasa.html",
+     "reflowable_en_sha256": "0c3922de08f6ab0736aced3a13ee0151b3f0c0304a7096ee20d31af04c8cad0e",
+     "painting": "images/paintings/kavi-kalidasa.jpg"
     }
    ]
   },
