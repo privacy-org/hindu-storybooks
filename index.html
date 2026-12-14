@@ -11,77 +11,429 @@
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <style>
   * { box-sizing:border-box; }
-  img { max-width:100%; height:auto; object-fit:contain; }
-  body { margin:0; font-family:"Noto Serif Devanagari","Noto Serif",serif; background:#fdf8ec; color:#2b2118; line-height:1.65; }
+  img { max-width:100%; }
+  body { margin:0; font-family:"Noto Serif Devanagari","Noto Serif",Georgia,serif; background:#fdf8ec; color:#2b2118; line-height:1.6; }
   .banner { background:#2b2118; color:#f3e9d2; text-align:center; padding:.5rem; font-size:.9rem; }
-  header { background:#5b1f24; color:#fff; padding:.9rem 1.2rem; border-bottom:5px solid #c9a227; display:flex; justify-content:space-between; align-items:center; }
-  header h1 { margin:0; font-size:1.5rem; }
-  .brand { display:flex; align-items:center; gap:.7rem; }
-  .logo { width:52px; height:52px; }
-  .lang button { font-family:inherit; font-size:.95rem; padding:.4rem 1.1rem; margin:0 .2rem; border-radius:20px; border:1.5px solid rgba(255,255,255,.6); background:transparent; color:#fff; cursor:pointer; }
+  header { background:#5b1f24; color:#fff; padding:.7rem 1.1rem; border-bottom:5px solid #c9a227; display:flex; justify-content:space-between; align-items:center; gap:.8rem; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:1.35rem; cursor:pointer; }
+  .brand { display:flex; align-items:center; gap:.65rem; min-width:0; }
+  .logo { width:46px; height:46px; }
+  .headtools { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; }
+  .searchbox { font-family:inherit; font-size:.9rem; padding:.38rem .8rem; border-radius:20px; border:1.5px solid rgba(255,255,255,.55); background:rgba(255,255,255,.12); color:#fff; width:190px; outline:none; }
+  .searchbox::placeholder { color:rgba(255,255,255,.75); }
+  .lang button { font-family:inherit; font-size:.9rem; padding:.35rem .95rem; margin:0 .15rem; border-radius:20px; border:1.5px solid rgba(255,255,255,.6); background:transparent; color:#fff; cursor:pointer; }
   .lang button.active { background:#fff; color:#5b1f24; font-weight:700; }
-  .tonight { display:flex; flex-direction:column; align-items:center; text-align:center; max-width:960px; margin:0 auto; padding:2rem 1.2rem; }
-  .tonight img { max-height:460px; border-radius:10px; border:1px solid #e5d9b8; background:#f3e9d2; }
-  .kicker { color:#5b1f24; font-weight:700; }
-  .tonight h2 { color:#5b1f24; font-size:1.9rem; margin:.6rem 0 .4rem; }
-  .meta { color:#7a6a4f; font-size:.9rem; }
-  .btn { display:inline-block; margin-top:.8rem; background:#5b1f24; color:#fff; text-decoration:none; padding:.55rem 1.2rem; border-radius:6px; font-weight:600; }
-  .shuffle { font-family:inherit; font-size:.95rem; margin:.8rem 0 0 .5rem; padding:.55rem 1.1rem; border-radius:20px; border:1.5px solid #5b1f24; background:#fff; color:#5b1f24; cursor:pointer; }
-  .seclist { max-width:960px; margin:0 auto; padding:0 1.2rem 1.5rem; }
-  .seclist h3 { color:#5b1f24; border-bottom:2px solid #c9a227; padding-bottom:.25rem; cursor:pointer; }
-  .seclist h3::after { content:" \25BE"; color:#c9a227; }
-  .seclist.collapsed h3::after { content:" \25B8"; }
-  .seclist.collapsed ul, .seclist.collapsed h4 { display:none; }
-  .seclist h4 { color:#5b1f24; margin:1rem 0 .25rem; }
-  .cnt { color:#7a6a4f; font-size:.85rem; font-weight:400; }
-  ul { list-style:none; padding:0; margin:0; display:flex; gap:1rem; overflow-x:auto; padding-bottom:.75rem; scroll-snap-type:x proximity; }
-  li { flex:0 0 300px; scroll-snap-align:start; background:#fffdf6; border:1px solid #e5d9b8; border-radius:10px; padding:.8rem 1rem; }
-  li a { color:#5b1f24; text-decoration:none; }
-  li a:hover b { text-decoration:underline; }
-  li b { display:block; font-size:1.05rem; }
-  li .desc { display:block; }
-  li .meta { display:block; }
-  li.planned { color:#7a6a4f; background:#f7f1e0; }
-  li.planned b { color:#7a6a4f; }
-  footer { text-align:center; color:#7a6a4f; padding:2rem 1rem 3rem; font-size:.9rem; }
-  @media (max-width: 700px) {
-    .tonight img { max-height:320px; }
-    .tonight #tDesc { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-    header { padding:.7rem .8rem; }
-    .brand { gap:.5rem; }
+  main { max-width:960px; margin:0 auto; padding:1.1rem 1.1rem 2rem; }
+  .muted { color:#7a6a4f; }
+  .small { font-size:.82rem; }
+  .kicker { color:#5b1f24; font-weight:700; font-size:.85rem; letter-spacing:.02em; }
+  .btn { display:inline-block; background:#5b1f24; color:#fff; text-decoration:none; padding:.5rem 1.15rem; border-radius:6px; font-weight:600; border:none; font-family:inherit; font-size:.95rem; cursor:pointer; }
+  .btn.ghost { background:transparent; color:#5b1f24; border:1.5px solid #5b1f24; }
+  .btn.smallbtn { padding:.32rem .85rem; font-size:.85rem; }
+  .card { background:#fffdf6; border:1px solid #e5d9b8; border-radius:12px; }
+  /* Tonight + featured */
+  .tonight { display:flex; gap:1.1rem; padding:1rem 1.1rem; align-items:center; margin-bottom:1rem; }
+  .tonight .cover { flex:0 0 118px; position:relative; aspect-ratio:3/4; }
+  .tonight .cover img, .featured .cover img { width:100%; height:100%; aspect-ratio:3/4; object-fit:cover; border-radius:8px; border:1px solid #e5d9b8; display:block; background:#f3e9d2; }
+  .tonight h2 { color:#5b1f24; font-size:1.45rem; margin:.15rem 0 .25rem; line-height:1.3; }
+  .tonight p { margin:.2rem 0; }
+  .clamp3 { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .featured { display:flex; gap:1.2rem; padding:1.1rem 1.2rem; align-items:center; margin-bottom:1rem; border:1.5px solid #c9a227; background:linear-gradient(180deg,#fffdf6,#fdf3da); }
+  .featured .cover { flex:0 0 148px; position:relative; aspect-ratio:3/4; }
+  .featured h2 { color:#5b1f24; font-size:1.6rem; margin:.15rem 0 .25rem; line-height:1.3; }
+  .featured p { margin:.2rem 0; }
+  .btnrow { display:flex; gap:.55rem; flex-wrap:wrap; margin-top:.6rem; align-items:center; }
+  /* chips */
+  .chiprow { display:flex; gap:.45rem; flex-wrap:wrap; align-items:center; margin:.55rem 0 1rem; }
+  .chip { font-family:inherit; font-size:.8rem; padding:.24rem .7rem; border-radius:16px; border:1px solid #d8c69a; background:transparent; color:#7a6a4f; cursor:pointer; }
+  .chip b { font-weight:600; color:#5b1f24; }
+  .chip.on { background:#f3e9d2; border-color:#c9a227; color:#5b1f24; }
+  .chip .n { font-weight:400; opacity:.75; }
+  .sortwrap { margin-left:auto; display:flex; gap:.35rem; align-items:center; }
+  .sortwrap .lbl { font-size:.78rem; color:#7a6a4f; }
+  /* storyline shelf */
+  .shelf { display:grid; grid-template-columns:repeat(auto-fill,minmax(268px,1fr)); gap:1rem; }
+  .slcard { overflow:hidden; cursor:pointer; display:flex; flex-direction:column; }
+  .slcard:hover { border-color:#c9a227; }
+  .slcard .hero { aspect-ratio:16/9; background:#5b1f24; position:relative; overflow:hidden; }
+  .slcard .hero img { width:100%; height:100%; object-fit:cover; display:block; }
+  .slcard .body { padding:.75rem .95rem .85rem; display:flex; flex-direction:column; gap:.18rem; flex:1; }
+  .slcard h3 { margin:0; color:#5b1f24; font-size:1.22rem; line-height:1.3; }
+  .slcard .sub { font-size:.85rem; color:#7a6a4f; }
+  .slcard .desc { font-size:.92rem; margin:0; }
+  .slcard .counts { font-size:.8rem; color:#7a6a4f; margin-top:auto; padding-top:.35rem; }
+  .slcard.archives { opacity:.72; }
+  .tileword { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#f3e9d2; font-size:1.5rem; font-weight:700; background:#5b1f24; text-align:center; padding:.4rem; }
+  .pbar { height:4px; background:#eee0bd; border-radius:3px; overflow:hidden; margin-top:.45rem; }
+  .pbar i { display:block; height:100%; background:#c9a227; border-radius:3px; }
+  /* storyline view */
+  .backlink { font-size:.88rem; color:#5b1f24; text-decoration:none; cursor:pointer; background:none; border:none; font-family:inherit; padding:0; }
+  .slhead { display:flex; gap:1.1rem; align-items:center; margin:.7rem 0 .4rem; }
+  .slhead .cover { flex:0 0 104px; position:relative; aspect-ratio:3/4; }
+  .slhead .cover img { width:100%; height:100%; aspect-ratio:3/4; object-fit:cover; border-radius:8px; border:1px solid #e5d9b8; display:block; background:#f3e9d2; }
+  .slhead h2 { color:#5b1f24; font-size:1.75rem; margin:0 0 .15rem; line-height:1.25; }
+  .slhead p { margin:.15rem 0; }
+  .journey { display:flex; align-items:flex-start; margin:1rem .2rem .2rem; }
+  .jstop { flex:1; text-align:center; position:relative; cursor:pointer; background:none; border:none; font-family:inherit; padding:0 .1rem; }
+  .jstop::before { content:""; position:absolute; top:9px; left:-50%; width:100%; height:2px; background:#e5d9b8; z-index:0; }
+  .jstop:first-child::before { display:none; }
+  .jdot { display:block; width:19px; height:19px; border-radius:50%; margin:0 auto; position:relative; z-index:1; border:2px solid #c9a227; background:#fdf8ec; }
+  .jstop .jlbl { display:block; font-size:.72rem; color:#7a6a4f; margin-top:.3rem; line-height:1.25; }
+  .jstop.done .jlbl { color:#5b1f24; font-weight:700; }
+  .parthead { display:flex; justify-content:space-between; align-items:baseline; border-bottom:2px solid #c9a227; padding-bottom:.22rem; margin:1.35rem 0 .55rem; }
+  .parthead h3 { color:#5b1f24; margin:0; font-size:1.18rem; }
+  .parthead .pc { font-size:.78rem; color:#7a6a4f; white-space:nowrap; }
+  /* book rows */
+  .row { display:flex; gap:.85rem; align-items:center; padding:.55rem .7rem; border-radius:10px; }
+  .row:hover { background:#fffdf6; }
+  .row .thumb { flex:0 0 50px; width:50px; height:67px; position:relative; border-radius:6px; overflow:hidden; background:#5b1f24; }
+  .row .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+  .row .thumb .tileword { font-size:.78rem; padding:.15rem; }
+  .row .mid { flex:1; min-width:0; }
+  .row .ttl { font-size:1.02rem; color:#2b2118; line-height:1.35; }
+  .row.clickable { cursor:pointer; }
+  .row .meta { font-size:.8rem; color:#7a6a4f; }
+  .row.planned { opacity:.62; }
+  .badge { display:inline-block; font-size:.68rem; font-weight:700; color:#5b1f24; background:#f3e9d2; border:1px solid #c9a227; border-radius:10px; padding:.02rem .45rem; margin-left:.45rem; vertical-align:middle; }
+  .badge.resume { background:#eef3e2; border-color:#a9bd7a; color:#4c6126; }
+  .toggles { display:flex; gap:.4rem; flex:0 0 auto; }
+  .tgl { width:34px; height:34px; border-radius:50%; border:1.5px solid #d8c69a; background:transparent; color:#b3a075; cursor:pointer; font-size:.95rem; line-height:1; font-family:inherit; }
+  .tgl.on { background:#5b1f24; border-color:#5b1f24; color:#fff; }
+  .tgl.want.on { background:#c9a227; border-color:#c9a227; color:#fff; }
+  .empty { text-align:center; color:#7a6a4f; padding:2.2rem 1rem; }
+  .grouphead { display:flex; justify-content:space-between; align-items:baseline; margin:1.3rem 0 .4rem; border-bottom:2px solid #c9a227; padding-bottom:.22rem; }
+  .grouphead h3 { color:#5b1f24; margin:0; font-size:1.15rem; cursor:pointer; }
+  .slimprog { display:flex; align-items:center; gap:.8rem; margin:.4rem 0 .2rem; }
+  .slimprog .pbar { flex:1; margin:0; }
+  /* reader */
+  .readerbar { display:flex; align-items:center; gap:.7rem; padding:.55rem .2rem; flex-wrap:wrap; }
+  .readerbar .rtitle { flex:1; min-width:140px; color:#5b1f24; font-weight:700; font-size:1.02rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #readerFrame { width:100%; height:calc(100vh - 215px); min-height:420px; border:1px solid #e5d9b8; border-radius:10px; background:#fff; }
+  .finishbar { display:none; align-items:center; gap:.8rem; background:#f3e9d2; border:1px solid #c9a227; border-radius:10px; padding:.55rem .9rem; margin-top:.7rem; font-size:.92rem; }
+  .finishbar.show { display:flex; }
+  /* celebration */
+  #celebrate { position:fixed; inset:0; pointer-events:none; z-index:60; display:none; }
+  #celebrate.show { display:block; }
+  #celebrate .msg { position:absolute; left:50%; top:22%; transform:translateX(-50%); background:#fffdf6; border:1.5px solid #c9a227; color:#5b1f24; border-radius:14px; padding:1rem 1.6rem; text-align:center; font-size:1.15rem; font-weight:700; box-shadow:0 8px 30px rgba(91,31,36,.18); pointer-events:auto; }
+  #celebrate .msg button { margin-top:.55rem; }
+  .petal { position:absolute; top:-24px; width:13px; height:17px; border-radius:80% 0 80% 0; opacity:.85; animation:fall linear forwards; }
+  @keyframes fall { to { transform:translateY(108vh) rotate(340deg); } }
+  footer { text-align:center; color:#7a6a4f; padding:1.6rem 1rem 2.6rem; font-size:.88rem; }
+  footer p { margin:.25rem 0; }
+  @media (max-width:700px) {
+    header { padding:.6rem .8rem; }
     .logo { width:36px; height:36px; }
-    header h1 { font-size:1.05rem; white-space:nowrap; }
-    .lang { gap:.3rem; }
-    .lang button { padding:.3rem .55rem; font-size:.85rem; }
-  }
-  @media (max-width: 360px) {
-    .logo { width:32px; height:32px; }
-    header h1 { font-size:.9rem; }
-    .lang button { padding:.25rem .45rem; font-size:.8rem; }
+    header h1 { font-size:1.08rem; }
+    .searchbox { width:100%; order:3; }
+    .headtools { flex:1; justify-content:flex-end; }
+    .lang button { padding:.3rem .6rem; font-size:.85rem; }
+    main { padding:.9rem .8rem 1.6rem; }
+    .tonight .cover { flex-basis:92px; }
+    .tonight h2 { font-size:1.22rem; }
+    .featured { gap:.9rem; padding:.9rem; }
+    .featured .cover { flex-basis:104px; }
+    .featured h2 { font-size:1.3rem; }
+    .slhead .cover { flex-basis:80px; }
+    .slhead h2 { font-size:1.4rem; }
+    .shelf { grid-template-columns:1fr; }
+    .jstop .jlbl { font-size:.64rem; }
+    #readerFrame { height:calc(100vh - 250px); }
   }
 </style></head>
 <body>
 
-<header><div class="brand"><img class="logo" src="images/logo-devi-seal.png" alt="देवी"><h1 class="t" id="siteTitle"></h1></div>
-<div class="lang"><button class="active" onclick="setLang('hi', this)">हिंदी</button><button onclick="setLang('en', this)">English</button></div></header>
-<section class="tonight" id="tonightSec" style="visibility:hidden"><a id="tLink" target="_blank"><img id="tImg" alt=""></a>
-<div>
-<div class="kicker t" id="tKicker"></div>
-<h2 class="t" id="tTitle"></h2>
-<p class="t" id="tDesc"></p>
-<p class="meta t" id="tMeta"></p>
-<a class="btn t" id="tRead" target="_blank"></a>
-<button class="shuffle" onclick="shuffleStory()">&#8635; <span class="t" id="tShuffle"></span></button>
-</div></section>
-<main id="lists"></main>
-<footer><p class="t" id="footT"></p><p class="t" id="bylineT"></p></footer>
+<header><div class="brand"><img class="logo" src="images/logo-devi-seal.png" alt="देवी"><h1 id="siteTitle" onclick="go('#/')"></h1></div>
+<div class="headtools">
+<input class="searchbox" id="searchBox" type="search" autocomplete="off">
+<div class="lang"><button id="langHi" onclick="setLang('hi')">हिंदी</button><button id="langEn" onclick="setLang('en')">English</button></div>
+</div></header>
+<main id="app"></main>
+<footer><p id="footT"></p><p id="bylineT"></p></footer>
+<div id="celebrate"></div>
 
 <script>
 var UI = null;
-var BOOKS = [];
 var CATALOG = null;
+var SECTIONS = {};        /* id -> section */
+var BOOKIDX = {};         /* pdf -> {book, sec, part} */
 var curLang = 'hi';
-var curIdx = -1;
+var tonightKey = null;    /* pdf of tonight pick */
+var slFilter = {};        /* storyline id -> filter */
+var STATE_KEY = 'storybooks-state-v1';
+var STORE = {read:{}, want:{}, activity:{}, resume:{}, sort:'recent', celebrated:{}};
+
+var STR = {
+  continueReading:{hi:'आगे पढ़ें', en:'Continue reading'},
+  nextChapter:{hi:'अगला अध्याय', en:'Next chapter'},
+  lastRead:{hi:'पिछली बार पढ़ी', en:'Last read'},
+  reopen:{hi:'फिर खोलें', en:'Reopen'},
+  myReading:{hi:'मेरी पढ़ाई', en:'My Reading'},
+  all:{hi:'सभी', en:'All'},
+  read:{hi:'पढ़ी हुई', en:'Read'},
+  unread:{hi:'बाकी', en:'Unread'},
+  toRead:{hi:'पढ़नी बाकी', en:'To read'},
+  want:{hi:'पढ़नी है', en:'Want to read'},
+  newB:{hi:'नई', en:'New'},
+  comingSoon:{hi:'जल्द आ रहा है', en:'Coming soon'},
+  books:{hi:'किताबें', en:'books'},
+  kandas:{hi:'कांड', en:'kandas'},
+  parts:{hi:'भाग', en:'parts'},
+  plannedN:{hi:'जल्द आ रही हैं', en:'coming soon'},
+  searchPh:{hi:'कहानी या पात्र खोजें…', en:'Search stories or characters…'},
+  searchTitle:{hi:'खोज', en:'Search'},
+  noResults:{hi:'कुछ नहीं मिला। कोई और नाम आज़माएँ — जैसे हनुमान, सीता, कृष्ण।', en:'Nothing found. Try another name — Hanuman, Sita, Krishna…'},
+  sortRecent:{hi:'हाल की पहले', en:'Recent first'},
+  sortShelf:{hi:'क्रम से', en:'Shelf order'},
+  markRead:{hi:'पढ़ी हुई मान लें', en:'Mark as read'},
+  markedRead:{hi:'पढ़ी हुई ✓', en:'Read ✓'},
+  finishedQ:{hi:'किताब पूरी हो गई?', en:'Finished the book?'},
+  back:{hi:'← वापस', en:'← Back'},
+  ofRead:{hi:'पढ़ी हुई', en:'read'},
+  storylineDone:{hi:'पूरी हो गई 🎉', en:'Completed 🎉'},
+  partDone:{hi:'पूरा हुआ 🌸', en:'completed 🌸'},
+  thanks:{hi:'धन्यवाद', en:'Thank you'},
+  emptyRead:{hi:'अभी कोई किताब पढ़ी हुई नहीं है। आज रात की कहानी से शुरुआत करें!', en:'No books marked read yet. Start with tonight’s story!'},
+  emptyWant:{hi:'पढ़नी है वाली सूची खाली है। किसी किताब पर 🔖 दबाएँ।', en:'Your want-to-read list is empty. Tap 🔖 on a book.'},
+  emptyNew:{hi:'कोई नई किताब नहीं है।', en:'No new books right now.'},
+  emptyUnread:{hi:'सब पढ़ लिया! 🎉', en:'Everything is read! 🎉'},
+  emptyComing:{hi:'इस कथा में सब किताबें आ चुकी हैं।', en:'Every chapter of this storyline is already here.'},
+  emptyGeneric:{hi:'यहाँ कुछ नहीं है।', en:'Nothing here.'},
+  loadError:{hi:'कैटलॉग लोड नहीं हुआ। Could not load the catalog.', en:'Could not load the catalog.'},
+  tonightFrom:{hi:'आज रात की कहानी', en:'Tonight’s story'}
+};
+
+var SL_ORDER = ['ramayana','durga','vishnu','shiva','gods','festivals','temple-stories','devta-raja-rishi','sikh-gurus','islam','archives'];
+var SL_DESC = {
+  'ramayana':{hi:'वाल्मीकि की रामकथा — सात कांड, अध्याय दर अध्याय।', en:'Valmiki’s Rama-katha — seven kandas, chapter by chapter.'},
+  'durga':{hi:'देवी दुर्गा की कथाएँ — महिषासुर से शुंभ-निशुंभ तक।', en:'Stories of Goddess Durga — from Mahishasura to Shumbha-Nishumbha.'},
+  'vishnu':{hi:'मत्स्य से कल्कि तक — विष्णु के अवतारों की कथाएँ।', en:'From Matsya to Kalki — the avatars of Vishnu.'},
+  'shiva':{hi:'नीलकंठ और शिव-पार्वती की कथाएँ।', en:'Stories of Neelkanth and Shiva-Parvati.'},
+  'gods':{hi:'इंद्र और उनसे भी पहले के देवताओं की कथाएँ।', en:'Indra and the gods before the gods.'},
+  'festivals':{hi:'त्योहारों की कहानियाँ — दिवाली, छठ और बाक़ी कार्तिक।', en:'Festival stories — Diwali, Chhath and the rest of Kartik.'},
+  'temple-stories':{hi:'प्रसिद्ध मंदिरों की कथाएँ और परंपराएँ।', en:'Stories and traditions of famous temples.'},
+  'devta-raja-rishi':{hi:'देवता, राजा, ऋषि और लोक-देवताओं की कथाएँ।', en:'Gods, kings, sages and folk deities.'},
+  'sikh-gurus':{hi:'दस गुरु, एक ज्योति — नानक से गोबिंद सिंह तक।', en:'Ten Gurus, one light — Nanak to Gobind Singh.'},
+  'islam':{hi:'इस्लाम का इतिहास और शिक्षाएँ, शुरुआत से आज तक।', en:'The history and teachings of Islam, from the beginning to today.'},
+  'archives':{hi:'पुराने संस्करण और संग्रह।', en:'Earlier editions and archive.'}
+};
+var FIXED_PARTS = {
+  'islam':[
+    {hi:'शुरुआत', en:'Beginnings', from:0, to:3},
+    {hi:'स्रोत और उत्तराधिकार', en:'Sources and Succession', from:3, to:6},
+    {hi:'साम्राज्य', en:'Empires', from:6, to:10},
+    {hi:'आज और शिक्षाएँ', en:'Today and Teachings', from:10, to:12}],
+  'sikh-gurus':[
+    {hi:'परिचय', en:'Overview', from:0, to:1},
+    {hi:'दस गुरु', en:'The Ten Gurus', from:1, to:11},
+    {hi:'शाश्वत गुरु', en:'The Eternal Guru', from:11, to:12}]
+};
+var CHARACTERS = [
+  ['राम','Rama'],['सीता','Sita'],['हनुमान','Hanuman'],['लक्ष्मण','Lakshmana'],
+  ['रावण','Ravana'],['भरत','Bharata'],['दशरथ','Dasharatha'],['कैकेयी','Kaikeyi'],
+  ['विभीषण','Vibhishana'],['कुंभकर्ण','Kumbhakarna'],['इंद्रजित','Indrajit'],
+  ['बालि','Vali'],['सुग्रीव','Sugriva'],['अंगद','Angada'],['तारा','Tara'],
+  ['मंदोदरी','Mandodari'],['शबरी','Shabari'],['जटायु','Jatayu'],['गुहा','Guha'],
+  ['अहल्या','Ahalya'],['विश्वामित्र','Vishwamitra'],['ताड़का','Tadka'],
+  ['वाल्मीकि','Valmiki'],['नारद','Narada'],['कृष्ण','Krishna'],['राधा','Radha'],
+  ['शिव','Shiva'],['पार्वती','Parvati'],['दुर्गा','Durga'],['विष्णु','Vishnu'],
+  ['लक्ष्मी','Lakshmi'],['इंद्र','Indra'],['प्रह्लाद','Prahlada'],['बलि','Bali'],
+  ['परशुराम','Parashurama'],['शुक्राचार्य','Shukracharya'],['गणेश','Ganesha'],
+  ['कार्तिकेय','Kartikeya'],['गंगा','Ganga'],['भगीरथ','Bhagiratha'],
+  ['नानक','Nanak'],['गोबिंद','Gobind'],['अर्जन','Arjan'],['तेग बहादुर','Tegh Bahadur'],
+  ['मुहम्मद','Muhammad']
+];
+/* Festival season windows by title keyword: [keyword, months] (month 1-12) */
+var FEST_SEASON = [
+  ['Chhath',[10,11]],['Karva',[10]],['Sharad',[10]],['Ahoi',[10]],
+  ['Tulsi',[11]],['Dev Diwali',[11]]
+];
+
+function L(o) { return o ? (curLang === 'hi' ? o.hi : o.en) : ''; }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function unamp(s) { return String(s == null ? '' : s).replace(/&amp;/g,'&'); }
+function titleOf(b) { return curLang === 'hi' ? b.title_hi : unamp(b.title_en); }
+function descOf(b) { return curLang === 'hi' ? b.desc_hi : b.desc_en; }
+function metaOf(b) { return curLang === 'hi' ? b.meta_hi : b.meta_en; }
+function secTitle(s) { return curLang === 'hi' ? s.title_hi : unamp(s.title_en); }
+function readUrl(b) { return (curLang === 'en' && b.reflowable_en) ? b.reflowable_en : (b.reflowable || b.pdf); }
+function firstWord(hi) {
+  var w = String(hi || '').trim().split(/\s+/)[0] || '';
+  return w.replace(/[—–\-:;,.।]+$/,'');
+}
+function isNew(b) {
+  if (!b.published) return false;
+  var t = Date.parse(b.published + 'T00:00:00');
+  return !isNaN(t) && (Date.now() - t) < 14 * 24 * 3600 * 1000 && (Date.now() - t) > -24 * 3600 * 1000;
+}
+function go(hash) { if (location.hash === hash) { render(); } else { location.hash = hash; } }
+
+/* ---------- persistence ---------- */
+function loadStore() {
+  try {
+    var raw = localStorage.getItem(STATE_KEY);
+    if (raw) {
+      var s = JSON.parse(raw);
+      ['read','want','activity','resume','celebrated'].forEach(function(k) {
+        if (s[k] && typeof s[k] === 'object') STORE[k] = s[k];
+      });
+      if (s.sort === 'shelf' || s.sort === 'recent') STORE.sort = s.sort;
+    }
+  } catch (e) {}
+  try {
+    var savedLang = localStorage.getItem('site-lang');
+    if (savedLang === 'en' || savedLang === 'hi') curLang = savedLang;
+  } catch (e) {}
+}
+function saveStore() {
+  try { localStorage.setItem(STATE_KEY, JSON.stringify(STORE)); } catch (e) {}
+}
+function isRead(b) { return !!(b.pdf && STORE.read[b.pdf]); }
+function isWant(b) { return !!(b.pdf && STORE.want[b.pdf]); }
+function stamp(b) { if (b.pdf) { STORE.activity[b.pdf] = Date.now(); saveStore(); } }
+
+/* ---------- catalog structure ---------- */
+function partsOf(sec) {
+  if (FIXED_PARTS[sec.id]) {
+    return FIXED_PARTS[sec.id].map(function(p) {
+      return {id: sec.id + ':' + p.en, title_hi: p.hi, title_en: p.en,
+              books: sec.books.slice(p.from, p.to)};
+    }).filter(function(p) { return p.books.length; });
+  }
+  var parts = [], cur = null;
+  sec.books.forEach(function(b) {
+    var gid = b.group || null;
+    if (!cur || cur.gid !== gid) {
+      var g = (gid && sec.groups && sec.groups[gid]) ? sec.groups[gid] : null;
+      cur = {id: sec.id + ':' + (gid || 'main'), gid: gid,
+             title_hi: g ? g.title_hi : null, title_en: g ? g.title_en : null, books: []};
+      parts.push(cur);
+    }
+    cur.books.push(b);
+  });
+  return parts;
+}
+function indexCatalog(data) {
+  CATALOG = data; UI = data.ui; SECTIONS = {}; BOOKIDX = {};
+  data.sections.forEach(function(s) {
+    SECTIONS[s.id] = s;
+    partsOf(s).forEach(function(p) {
+      p.books.forEach(function(b) { if (b.pdf) BOOKIDX[b.pdf] = {book: b, sec: s, part: p}; });
+    });
+  });
+}
+function publishedOf(sec) { return sec.books.filter(function(b) { return b.status === 'published'; }); }
+function readCount(books) { return books.filter(isRead).length; }
+function secActivity(sec) {
+  var m = 0;
+  sec.books.forEach(function(b) { if (b.pdf && STORE.activity[b.pdf] > m) m = STORE.activity[b.pdf]; });
+  return m;
+}
+function orderedSections() {
+  var list = SL_ORDER.filter(function(id) { return SECTIONS[id]; })
+    .map(function(id) { return SECTIONS[id]; });
+  /* any section not in SL_ORDER keeps catalog order after, archives still last */
+  CATALOG.sections.forEach(function(s) {
+    if (SL_ORDER.indexOf(s.id) === -1 && s.id !== 'archives') list.push(s);
+  });
+  if (STORE.sort === 'recent') {
+    var arch = list.filter(function(s) { return s.id === 'archives'; });
+    var rest = list.filter(function(s) { return s.id !== 'archives'; });
+    rest = rest.map(function(s, i) { return {s: s, i: i, a: secActivity(s)}; })
+      .sort(function(x, y) { return (y.a - x.a) || (x.i - y.i); })
+      .map(function(x) { return x.s; });
+    list = rest.concat(arch);
+  }
+  return list;
+}
+function nextUnread(sec, afterBook) {
+  var pub = publishedOf(sec);
+  var start = afterBook ? pub.indexOf(afterBook) + 1 : 0;
+  for (var i = start; i < pub.length; i++) if (!isRead(pub[i])) return pub[i];
+  for (var j = 0; j < start && j < pub.length; j++) if (!isRead(pub[j])) return pub[j];
+  return null;
+}
+function nextPublished(sec, book) {
+  var pub = publishedOf(sec), i = pub.indexOf(book);
+  return (i >= 0 && i + 1 < pub.length) ? pub[i + 1] : null;
+}
+function lastReadBook() {
+  var best = null, bt = 0;
+  Object.keys(STORE.activity).forEach(function(pdf) {
+    var e = BOOKIDX[pdf];
+    if (e && e.book.status === 'published' && STORE.activity[pdf] > bt) {
+      bt = STORE.activity[pdf]; best = e;
+    }
+  });
+  return best;
+}
+
+/* ---------- shared pieces ---------- */
+function coverHTML(b, cls) {
+  var word = esc(firstWord(b.title_hi));
+  if (b.painting) {
+    return '<div class="' + cls + '"><img src="' + esc(b.painting) + '" alt="' + esc(titleOf(b)) +
+      '" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;tileword&quot;>' + word + '</div>\'"></div>';
+  }
+  return '<div class="' + cls + '"><div class="tileword">' + word + '</div></div>';
+}
+function progressBar(done, total) {
+  var pct = total ? Math.round(100 * done / total) : 0;
+  return '<div class="pbar"><i style="width:' + pct + '%"></i></div>';
+}
+function resumeBadge(b) {
+  var p = b.pdf ? STORE.resume[b.pdf] : null;
+  if (p && p > 0.02 && p < 0.98 && !isRead(b)) {
+    return '<span class="badge resume">' + Math.round(p * 100) + '% ' + esc(L(STR.ofRead)) + '</span>';
+  }
+  return '';
+}
+function rowHTML(b, ctx) {
+  var planned = b.status !== 'published';
+  var badges = '';
+  if (!planned && isNew(b)) badges += '<span class="badge">' + esc(L(STR.newB)) + '</span>';
+  badges += resumeBadge(b);
+  var meta = planned ? L(STR.comingSoon) : metaOf(b);
+  if (ctx) meta = ctx + (meta ? ' · ' + meta : '');
+  var toggles = '';
+  if (b.pdf) {
+    if (!planned) {
+      toggles += '<button class="tgl' + (isRead(b) ? ' on' : '') + '" data-act="read" data-pdf="' +
+        esc(b.pdf) + '" aria-label="' + esc(L(STR.markRead)) + '" title="' + esc(L(STR.markRead)) + '">✓</button>';
+    }
+    toggles += '<button class="tgl want' + (isWant(b) ? ' on' : '') + '" data-act="want" data-pdf="' +
+      esc(b.pdf) + '" aria-label="' + esc(L(STR.want)) + '" title="' + esc(L(STR.want)) + '">🔖</button>';
+  }
+  return '<div class="row' + (planned ? ' planned' : ' clickable') + '"' +
+    (planned ? '' : ' data-open="' + esc(b.pdf) + '"') + '>' +
+    coverHTML(b, 'thumb') +
+    '<div class="mid"><div class="ttl">' + esc(titleOf(b)) + badges + '</div>' +
+    '<div class="meta">' + esc(meta) + '</div></div>' +
+    '<div class="toggles">' + toggles + '</div></div>';
+}
+function chipHTML(filter, label, count, on, attr) {
+  return '<button class="chip' + (on ? ' on' : '') + '" ' + attr + '="' + filter + '">' +
+    esc(label) + ' <span class="n">' + count + '</span></button>';
+}
+function overallCounts() {
+  var pub = [], read = 0, want = 0, nw = 0;
+  CATALOG.sections.forEach(function(s) {
+    if (s.id === 'archives') return;
+    s.books.forEach(function(b) {
+      if (b.status === 'published') {
+        pub.push(b);
+        if (isRead(b)) read++;
+        if (isNew(b)) nw++;
+      }
+      if (isWant(b)) want++;
+    });
+  });
+  return {total: pub.length, read: read, unread: pub.length - read, want: want, nw: nw};
+}
+
+/* ---------- tonight's story (smart) ---------- */
 function mulberry32(a) {
   return function() {
     a |= 0; a = a + 0x6D2B79F5 | 0;
@@ -90,188 +442,504 @@ function mulberry32(a) {
     return ((t ^ t >>> 14) >>> 0) / 4294967296;
   };
 }
-function randomIdx() {
-  return Math.floor(mulberry32(Date.now())() * BOOKS.length);
-}
-function tEl(tag, hi, en, cls) {
-  var el = document.createElement(tag);
-  el.className = cls;
-  el.setAttribute('data-hi', hi);
-  el.setAttribute('data-en', en);
-  el.textContent = curLang === 'hi' ? hi : en;
-  return el;
-}
-function applyLang() {
-  document.querySelectorAll('.t').forEach(function(el) {
-    var v = el.getAttribute('data-' + curLang);
-    if (v !== null) el.textContent = v;
-  });
-}
-function setLang(lang, btn) {
-  curLang = lang;
-  try { localStorage.setItem('site-lang', lang); } catch (e) {}
-  document.querySelectorAll('.lang button').forEach(function(b) { b.classList.toggle('active', b === btn); });
-  document.documentElement.lang = lang;
-  applyLang();
-  if (CATALOG) { renderAll(CATALOG); if (curIdx >= 0) render(curIdx); }
-}
-function readUrl(b) { return (curLang === 'en' && b.reflowable_en) ? b.reflowable_en : (b.reflowable || b.pdf); }
-function render(idx) {
-  curIdx = idx;
-  var b = BOOKS[idx];
-  var set = function(id, hi, en) {
-    var el = document.getElementById(id);
-    el.setAttribute('data-hi', hi);
-    el.setAttribute('data-en', en);
-    el.textContent = curLang === 'hi' ? hi : en;
-  };
-  set('tTitle', b.thi, b.ten);
-  set('tDesc', b.dhi, b.den);
-  set('tMeta', b.mhi, b.men);
-  document.getElementById('tImg').src = b.img;
-  document.getElementById('tRead').href = readUrl(b);
-  document.getElementById('tLink').href = readUrl(b);
-}
-function shuffleStory() {
-  var idx;
-  do { idx = randomIdx(); } while (idx === curIdx);
-  render(idx);
-}
-function renderBook(b) {
-  var li = document.createElement('li');
-  var title = tEl('b', b.title_hi, b.title_en, 't');
-  if (b.status === 'published') {
-    var a = document.createElement('a');
-    a.href = readUrl(b);
-    a.target = '_blank';
-    a.appendChild(title);
-    li.appendChild(a);
-  } else {
-    li.className = 'planned';
-    li.appendChild(title);
+function inSeason(b, sec) {
+  if (sec.id !== 'festivals') return false;
+  var now = new Date(), month = now.getMonth() + 1;
+  if (/Halloween/.test(b.title_en)) {
+    var d = now.getDate();
+    return (month === 10 && d >= 24) || (month === 11 && d <= 7);
   }
-  li.appendChild(tEl('span', b.desc_hi, b.desc_en, 'desc t'));
-  if (b.status === 'published') {
-    li.appendChild(tEl('span', b.meta_hi, b.meta_en, 'meta t'));
-  } else {
-    li.appendChild(tEl('span', UI.planned.hi, UI.planned.en, 'meta t'));
-  }
-  return li;
-}
-function renderLists(sections) {
-  var wrap = document.getElementById('lists');
-  sections.forEach(function(s) {
-    var sec = document.createElement('section');
-    sec.className = 'seclist';
-    sec.id = 'sec-' + s.id;
-    var h3 = document.createElement('h3');
-    h3.onclick = function() { toggleSec(h3); };
-    h3.onkeydown = function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleSec(h3); } };
-    h3.tabIndex = 0;
-    h3.setAttribute('role', 'button');
-    h3.appendChild(tEl('span', s.title_hi, s.title_en, 't'));
-    var nreal = s.books.filter(function(b) { return b.status === 'published'; }).length;
-    var nplan = s.books.length - nreal;
-    var cnt = document.createElement('span');
-    cnt.className = 'cnt';
-    cnt.textContent = nreal + ' books' + (nplan ? ', ' + nplan + ' planned' : '');
-    h3.appendChild(document.createTextNode(' '));
-    h3.appendChild(cnt);
-    sec.appendChild(h3);
-    var plain = s.books.filter(function(b) { return !b.group; });
-    if (plain.length) {
-      var ul = document.createElement('ul');
-      plain.forEach(function(b) { ul.appendChild(renderBook(b)); });
-      sec.appendChild(ul);
+  for (var i = 0; i < FEST_SEASON.length; i++) {
+    if (b.title_en.indexOf(FEST_SEASON[i][0]) !== -1) {
+      return FEST_SEASON[i][1].indexOf(month) !== -1;
     }
-    var gids = [];
-    s.books.forEach(function(b) { if (b.group && gids.indexOf(b.group) === -1) gids.push(b.group); });
-    gids.forEach(function(gid) {
-      var g = s.groups[gid];
-      sec.appendChild(tEl('h4', g.title_hi, g.title_en, 't'));
-      var gul = document.createElement('ul');
-      s.books.filter(function(b) { return b.group === gid; }).forEach(function(b) { gul.appendChild(renderBook(b)); });
-      sec.appendChild(gul);
-    });
-    wrap.appendChild(sec);
-  });
+  }
+  if (b.group === 'diwali') return month === 10 || month === 11;
+  return false;
 }
-function saveCollapsed() {
-  var ids = [];
-  document.querySelectorAll('.seclist.collapsed').forEach(function(s) { ids.push(s.id); });
-  try { localStorage.setItem('collapsed-sections', JSON.stringify(ids)); } catch (e) {}
-}
-function toggleSec(h) {
-  h.parentElement.classList.toggle('collapsed');
-  saveCollapsed();
-}
-function buildPool(sections) {
+function pickTonight(excludePdf) {
   var pool = [];
-  sections.forEach(function(s) {
+  CATALOG.sections.forEach(function(s) {
     if (s.id === 'archives') return;
     s.books.forEach(function(b) {
-      if (b.status === 'published' && b.painting) {
-        pool.push({thi: b.title_hi, ten: b.title_en, dhi: b.desc_hi, den: b.desc_en,
-                   mhi: b.meta_hi, men: b.meta_en, img: b.painting, pdf: b.pdf, reflowable: b.reflowable, reflowable_en: b.reflowable_en});
-      }
+      if (b.status === 'published' && b.painting) pool.push({book: b, sec: s});
     });
   });
-  return pool;
+  if (!pool.length) return null;
+  var unread = pool.filter(function(e) { return !isRead(e.book); });
+  var cand = unread.length ? unread : pool;
+  if (excludePdf && cand.length > 1) {
+    cand = cand.filter(function(e) { return e.book.pdf !== excludePdf; });
+  }
+  var now = Date.now(), totalW = 0;
+  cand.forEach(function(e) {
+    var w = 1;
+    var act = secActivity(e.sec);
+    if (act && now - act < 30 * 24 * 3600 * 1000) w *= 3;
+    if (inSeason(e.book, e.sec)) w *= 4;
+    e.w = w; totalW += w;
+  });
+  var r = mulberry32(Date.now())() * totalW;
+  for (var i = 0; i < cand.length; i++) {
+    r -= cand[i].w;
+    if (r <= 0) return cand[i];
+  }
+  return cand[cand.length - 1];
 }
-function restoreState() {
-  try {
-    var saved = JSON.parse(localStorage.getItem('collapsed-sections') || '[]');
-    saved.forEach(function(id) {
-      var s = document.getElementById(id);
-      if (s) s.classList.add('collapsed');
-    });
-  } catch (e) {}
-  try {
-    var savedLang = localStorage.getItem('site-lang');
-    if (savedLang === 'en') {
-      curLang = 'en';
-      document.documentElement.lang = 'en';
-      document.querySelectorAll('.lang button')[0].classList.remove('active');
-      document.querySelectorAll('.lang button')[1].classList.add('active');
+function tonightHTML() {
+  var pick = tonightKey && BOOKIDX[tonightKey] ? BOOKIDX[tonightKey] : pickTonight(null);
+  if (!pick) return '';
+  tonightKey = pick.book.pdf;
+  var b = pick.book;
+  return '<section class="tonight card">' + coverHTML(b, 'cover') +
+    '<div><div class="kicker">' + esc(L(STR.tonightFrom)) + ' · ' + esc(secTitle(pick.sec)) + '</div>' +
+    '<h2>' + esc(titleOf(b)) + (isNew(b) ? '<span class="badge">' + esc(L(STR.newB)) + '</span>' : '') + '</h2>' +
+    '<p class="clamp3">' + esc(descOf(b)) + '</p>' +
+    '<p class="meta small muted">' + esc(metaOf(b)) + '</p>' +
+    '<div class="btnrow"><button class="btn" data-open="' + esc(b.pdf) + '">' + esc(L(UI.read)) + '</button>' +
+    '<button class="btn ghost smallbtn" id="shuffleBtn">↻ ' + esc(L(UI.shuffle)) + '</button></div>' +
+    '</div></section>';
+}
+
+/* ---------- home ---------- */
+function featuredHTML() {
+  var last = lastReadBook();
+  if (!last) return '';
+  var sec = last.sec, b = last.book;
+  var nxt = nextUnread(sec, b);
+  var pub = publishedOf(sec), done = readCount(pub);
+  var ctx = secTitle(sec) + (last.part.title_hi ? ' · ' + (curLang === 'hi' ? last.part.title_hi : last.part.title_en) : '');
+  var main = nxt || b;
+  var html = '<section class="featured card">' + coverHTML(main, 'cover') + '<div>' +
+    '<div class="kicker">' + esc(L(STR.continueReading)) + ' · ' + esc(ctx) + '</div>' +
+    '<h2>' + esc(titleOf(main)) + resumeBadge(main) + '</h2>';
+  if (nxt) {
+    html += '<p class="small muted">' + esc(L(STR.lastRead)) + ': ' + esc(titleOf(b)) +
+      ' · ' + done + '/' + pub.length + ' ' + esc(L(STR.ofRead)) + '</p>' +
+      '<div class="btnrow"><button class="btn" data-open="' + esc(nxt.pdf) + '">' +
+      esc(L(STR.nextChapter)) + ' →</button>' +
+      '<button class="btn ghost smallbtn" data-open="' + esc(b.pdf) + '">' + esc(L(STR.reopen)) + '</button></div>';
+  } else {
+    html += '<p class="small muted">' + esc(secTitle(sec)) + ' ' + esc(L(STR.storylineDone)) +
+      ' · ' + done + '/' + pub.length + '</p>' +
+      '<div class="btnrow"><button class="btn" data-open="' + esc(b.pdf) + '">' + esc(L(STR.reopen)) + '</button></div>';
+  }
+  return html + '</div></section>';
+}
+function slCardHTML(sec) {
+  var pub = publishedOf(sec), done = readCount(pub);
+  var planned = sec.books.length - pub.length;
+  var parts = partsOf(sec).filter(function(p) { return p.title_hi; });
+  var hero = pub.filter(function(b) { return b.painting; })[0] || sec.books[0];
+  var counts = pub.length + ' ' + L(STR.books);
+  if (sec.id === 'ramayana') counts += ' · 7 ' + L(STR.kandas);
+  else if (parts.length > 1) counts += ' · ' + parts.length + ' ' + L(STR.parts);
+  if (planned) counts += ' · ' + planned + ' ' + L(STR.plannedN);
+  if (done) counts += ' · ' + done + '/' + pub.length + ' ' + L(STR.ofRead);
+  return '<article class="slcard card' + (sec.id === 'archives' ? ' archives' : '') +
+    '" data-sl="' + sec.id + '">' +
+    '<div class="hero">' + (hero && hero.painting
+      ? '<img src="' + esc(hero.painting) + '" alt="" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;tileword&quot;>' + esc(firstWord(sec.title_hi)) + '</div>\'">'
+      : '<div class="tileword">' + esc(firstWord(sec.title_hi)) + '</div>') + '</div>' +
+    '<div class="body"><h3>' + esc(secTitle(sec)) + '</h3>' +
+    '<div class="sub">' + esc(curLang === 'hi' ? unamp(sec.title_en) : sec.title_hi) + '</div>' +
+    '<p class="desc">' + esc(L(SL_DESC[sec.id] || {hi:'', en:''})) + '</p>' +
+    '<div class="counts">' + esc(counts) + progressBar(done, pub.length) + '</div>' +
+    '</div></article>';
+}
+function homeHTML() {
+  var oc = overallCounts();
+  var pct = oc.total ? Math.round(100 * oc.read / oc.total) : 0;
+  var html = tonightHTML() + featuredHTML();
+  html += '<div class="chiprow">' +
+    '<button class="chip" data-my="all">✓ ' + esc(L(STR.myReading)) + ' <span class="n">' + pct + '%</span></button>' +
+    '<button class="chip" data-my="read">' + esc(L(STR.read)) + ' <span class="n">' + oc.read + '</span></button>' +
+    '<button class="chip" data-my="unread">' + esc(L(STR.toRead)) + ' <span class="n">' + oc.unread + '</span></button>' +
+    '<span class="sortwrap"><button class="chip' + (STORE.sort === 'recent' ? ' on' : '') +
+      '" data-sort="recent">' + esc(L(STR.sortRecent)) + '</button>' +
+      '<button class="chip' + (STORE.sort === 'shelf' ? ' on' : '') +
+      '" data-sort="shelf">' + esc(L(STR.sortShelf)) + '</button></span></div>';
+  html += '<div class="shelf">' + orderedSections().map(slCardHTML).join('') + '</div>';
+  return html;
+}
+
+/* ---------- storyline view ---------- */
+function journeyHTML(sec, parts) {
+  var named = parts.filter(function(p) { return p.title_hi; });
+  if (named.length < 2) return '';
+  var stops = named.map(function(p, i) {
+    var pub = p.books.filter(function(b) { return b.status === 'published'; });
+    var done = readCount(pub);
+    var frac = pub.length ? done / pub.length : 0;
+    var fill = frac >= 1 ? '#5b1f24' : (frac > 0
+      ? 'linear-gradient(to top,#c9a227 ' + Math.round(frac * 100) + '%,#fdf8ec ' + Math.round(frac * 100) + '%)'
+      : '#fdf8ec');
+    var lbl = curLang === 'hi' ? p.title_hi : p.title_en;
+    return '<button class="jstop' + (frac >= 1 ? ' done' : '') + '" data-jump="part-' + i + '">' +
+      '<span class="jdot" style="background:' + fill + '"></span>' +
+      '<span class="jlbl">' + esc(lbl) + '<br>' + done + '/' + pub.length + '</span></button>';
+  }).join('');
+  return '<div class="journey">' + stops + '</div>';
+}
+function filterMatch(b, f) {
+  if (f === 'all') return true;
+  if (f === 'read') return b.status === 'published' && isRead(b);
+  if (f === 'unread') return b.status === 'published' && !isRead(b);
+  if (f === 'coming') return b.status !== 'published';
+  if (f === 'want') return isWant(b);
+  if (f === 'new') return b.status === 'published' && isNew(b);
+  return true;
+}
+function storylineHTML(sec) {
+  var pub = publishedOf(sec), done = readCount(pub);
+  var planned = sec.books.length - pub.length;
+  var parts = partsOf(sec);
+  var f = slFilter[sec.id] || 'all';
+  var hero = pub.filter(function(b) { return b.painting; })[0] || sec.books[0];
+  var counts = {all: sec.books.length, unread: pub.length - done, read: done, coming: planned};
+  var html = '<button class="backlink" data-home="1">' + esc(L(STR.back)) + '</button>';
+  html += '<div class="slhead">' + coverHTML(hero, 'cover') + '<div>' +
+    '<h2>' + esc(secTitle(sec)) + '</h2>' +
+    '<p>' + esc(L(SL_DESC[sec.id] || {hi:'', en:''})) + '</p>' +
+    '<p class="small muted">' + pub.length + ' ' + esc(L(STR.books)) +
+    (planned ? ' · ' + planned + ' ' + esc(L(STR.plannedN)) : '') +
+    ' · ' + done + '/' + pub.length + ' ' + esc(L(STR.ofRead)) + '</p>' +
+    progressBar(done, pub.length) + '</div></div>';
+  html += journeyHTML(sec, parts);
+  html += '<div class="chiprow">' +
+    chipHTML('all', L(STR.all), counts.all, f === 'all', 'data-slf') +
+    chipHTML('unread', L(STR.unread), counts.unread, f === 'unread', 'data-slf') +
+    chipHTML('read', L(STR.read), counts.read, f === 'read', 'data-slf') +
+    (planned ? chipHTML('coming', L(STR.comingSoon), counts.coming, f === 'coming', 'data-slf') : '') +
+    '</div>';
+  var anyShown = false;
+  var namedIdx = -1;
+  parts.forEach(function(p) {
+    if (p.title_hi) namedIdx++;
+    var shown = p.books.filter(function(b) { return filterMatch(b, f); });
+    if (!shown.length) return;
+    anyShown = true;
+    if (p.title_hi) {
+      var ppub = p.books.filter(function(b) { return b.status === 'published'; });
+      html += '<div class="parthead" id="part-' + namedIdx + '"><h3>' +
+        esc(curLang === 'hi' ? p.title_hi : p.title_en) + '</h3>' +
+        '<span class="pc">' + readCount(ppub) + '/' + ppub.length + ' ' + esc(L(STR.ofRead)) + '</span></div>';
     }
-  } catch (e) {}
-  applyLang();
+    html += shown.map(function(b) { return rowHTML(b, null); }).join('');
+  });
+  if (!anyShown) {
+    var msg = f === 'read' ? STR.emptyRead : f === 'unread' ? STR.emptyUnread :
+              f === 'coming' ? STR.emptyComing : STR.emptyGeneric;
+    html += '<div class="empty">' + esc(L(msg)) + '</div>';
+  }
+  return html;
 }
-function renderAll(data) {
-  CATALOG = data;
-  UI = data.ui;
-  var setUi = function(id, v) {
-    var el = document.getElementById(id);
-    el.setAttribute('data-hi', v.hi);
-    el.setAttribute('data-en', v.en);
-    el.textContent = curLang === 'hi' ? v.hi : v.en;
+
+/* ---------- my reading (overall) ---------- */
+function myReadingHTML(f) {
+  f = f || 'all';
+  var oc = overallCounts();
+  var html = '<button class="backlink" data-home="1">' + esc(L(STR.back)) + '</button>';
+  html += '<h2 style="color:#5b1f24;margin:.6rem 0 .2rem">' + esc(L(STR.myReading)) + '</h2>';
+  html += '<div class="slimprog"><span class="small muted">' + oc.read + ' / ' + oc.total + ' ' +
+    esc(L(STR.ofRead)) + '</span>' + progressBar(oc.read, oc.total) + '</div>';
+  html += '<div class="chiprow">' +
+    chipHTML('all', L(STR.all), oc.total, f === 'all', 'data-myf') +
+    chipHTML('read', L(STR.read), oc.read, f === 'read', 'data-myf') +
+    chipHTML('unread', L(STR.unread), oc.unread, f === 'unread', 'data-myf') +
+    chipHTML('want', L(STR.want), oc.want, f === 'want', 'data-myf') +
+    chipHTML('new', L(STR.newB), oc.nw, f === 'new', 'data-myf') +
+    '</div>';
+  var anyShown = false;
+  SL_ORDER.forEach(function(id) {
+    var sec = SECTIONS[id];
+    if (!sec || id === 'archives') return;
+    var shown = sec.books.filter(function(b) { return filterMatch(b, f); });
+    if (!shown.length) return;
+    anyShown = true;
+    var pub = publishedOf(sec);
+    html += '<div class="grouphead"><h3 data-sl="' + id + '">' + esc(secTitle(sec)) + '</h3>' +
+      '<span class="pc small muted">' + readCount(pub) + '/' + pub.length + ' ' + esc(L(STR.ofRead)) + '</span></div>';
+    html += shown.map(function(b) {
+      var e = b.pdf ? BOOKIDX[b.pdf] : null;
+      var ctx = (e && e.part.title_hi) ? (curLang === 'hi' ? e.part.title_hi : e.part.title_en) : null;
+      return rowHTML(b, ctx);
+    }).join('');
+  });
+  if (!anyShown) {
+    var msg = f === 'read' ? STR.emptyRead : f === 'want' ? STR.emptyWant :
+              f === 'new' ? STR.emptyNew : f === 'unread' ? STR.emptyUnread : STR.emptyGeneric;
+    html += '<div class="empty">' + esc(L(msg)) + '</div>';
+  }
+  return html;
+}
+
+/* ---------- search ---------- */
+function searchTerms(q) {
+  q = q.trim();
+  var terms = [q.toLowerCase()];
+  CHARACTERS.forEach(function(pair) {
+    if (pair[0] === q || pair[1].toLowerCase() === q.toLowerCase()) {
+      terms = [pair[0].toLowerCase(), pair[1].toLowerCase()];
+    }
+  });
+  return terms;
+}
+function searchHTML(q) {
+  var html = '<button class="backlink" data-home="1">' + esc(L(STR.back)) + '</button>';
+  html += '<h2 style="color:#5b1f24;margin:.6rem 0 .4rem">' + esc(L(STR.searchTitle)) +
+    (q ? ' · ' + esc(q) : '') + '</h2>';
+  if (!q) return html + '<div class="empty">' + esc(L(STR.noResults)) + '</div>';
+  var terms = searchTerms(q);
+  var anyShown = false, total = 0;
+  SL_ORDER.forEach(function(id) {
+    var sec = SECTIONS[id];
+    if (!sec) return;
+    var shown = sec.books.filter(function(b) {
+      var hay = (b.title_hi + ' ' + b.title_en + ' ' + (b.desc_hi || '') + ' ' + (b.desc_en || '')).toLowerCase();
+      return terms.some(function(t) { return hay.indexOf(t) !== -1; });
+    });
+    if (!shown.length) return;
+    anyShown = true; total += shown.length;
+    html += '<div class="grouphead"><h3 data-sl="' + id + '">' + esc(secTitle(sec)) + '</h3>' +
+      '<span class="pc small muted">' + shown.length + '</span></div>';
+    html += shown.map(function(b) {
+      var e = b.pdf ? BOOKIDX[b.pdf] : null;
+      var ctx = secTitle(sec) + ((e && e.part.title_hi)
+        ? ' · ' + (curLang === 'hi' ? e.part.title_hi : e.part.title_en) : '');
+      return rowHTML(b, ctx);
+    }).join('');
+  });
+  if (!anyShown) html += '<div class="empty">' + esc(L(STR.noResults)) + '</div>';
+  return html;
+}
+
+/* ---------- reader ---------- */
+var readerCleanup = null;
+function readerHTML(entry) {
+  var b = entry.book, sec = entry.sec;
+  var nxt = nextPublished(sec, b);
+  var html = '<div class="readerbar">' +
+    '<button class="backlink" data-sl="' + sec.id + '">' + esc(L(STR.back)) + '</button>' +
+    '<span class="rtitle">' + esc(titleOf(b)) + '</span>' +
+    '<button class="btn ghost smallbtn" id="readerMark">' +
+      esc(isRead(b) ? L(STR.markedRead) : L(STR.markRead)) + '</button>' +
+    (nxt ? '<button class="btn smallbtn" data-open="' + esc(nxt.pdf) + '">' +
+      esc(L(STR.nextChapter)) + ' →</button>' : '') +
+    '</div>';
+  html += '<iframe id="readerFrame" src="' + esc(readUrl(b)) + '" title="' + esc(titleOf(b)) + '"></iframe>';
+  html += '<div class="finishbar" id="finishBar"><span>' + esc(L(STR.finishedQ)) + '</span>' +
+    '<button class="btn smallbtn" id="finishMark">' + esc(L(STR.markRead)) + '</button></div>';
+  return html;
+}
+function wireReader(entry) {
+  var b = entry.book;
+  stamp(b);
+  var frame = document.getElementById('readerFrame');
+  var markBtn = document.getElementById('readerMark');
+  var finishBar = document.getElementById('finishBar');
+  var finishBtn = document.getElementById('finishMark');
+  function syncMark() {
+    markBtn.textContent = isRead(b) ? L(STR.markedRead) : L(STR.markRead);
+    if (isRead(b)) finishBar.classList.remove('show');
+  }
+  markBtn.onclick = function() { toggleRead(b); syncMark(); };
+  finishBtn.onclick = function() { if (!isRead(b)) toggleRead(b); syncMark(); };
+  var saveTimer = null, detach = null;
+  function savePos() {
+    try {
+      var w = frame.contentWindow, d = frame.contentDocument;
+      if (!w || !d || !d.documentElement) return;
+      var max = d.documentElement.scrollHeight - w.innerHeight;
+      if (max <= 0) return;
+      var pct = Math.min(1, Math.max(0, w.scrollY / max));
+      if (b.pdf) { STORE.resume[b.pdf] = pct; saveStore(); }
+      if (pct >= 0.97 && !isRead(b)) finishBar.classList.add('show');
+    } catch (e) { /* cross-origin (embed preview): no resume tracking */ }
+  }
+  frame.onload = function() {
+    try {
+      var w = frame.contentWindow, d = frame.contentDocument;
+      var saved = b.pdf ? STORE.resume[b.pdf] : null;
+      if (saved && saved > 0.02 && saved < 0.98) {
+        var max = d.documentElement.scrollHeight - w.innerHeight;
+        if (max > 0) w.scrollTo(0, saved * max);
+      }
+      var onScroll = function() {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(savePos, 350);
+      };
+      w.addEventListener('scroll', onScroll, {passive: true});
+      detach = function() { try { w.removeEventListener('scroll', onScroll); } catch (e) {} };
+    } catch (e) {}
   };
-  setUi('siteTitle', UI.title);
-  setUi('tKicker', UI.kicker);
-  setUi('tRead', UI.read);
-  setUi('tShuffle', UI.shuffle);
-  setUi('footT', UI.footer);
-  setUi('bylineT', UI.byline);
-  document.getElementById('lists').innerHTML = '';
-  renderLists(data.sections);
-  BOOKS = buildPool(data.sections);
-  restoreState();
+  readerCleanup = function() { savePos(); if (detach) detach(); };
 }
+
+/* ---------- toggles + finish moment ---------- */
+function celebrate(msg) {
+  var box = document.getElementById('celebrate');
+  var colors = ['#c9a227', '#e8b4b8', '#f3e9d2', '#a9bd7a', '#d98c8c'];
+  var html = '';
+  for (var i = 0; i < 42; i++) {
+    var left = Math.random() * 100, delay = Math.random() * 1.6,
+        dur = 2.6 + Math.random() * 2.2, size = 9 + Math.random() * 9;
+    html += '<span class="petal" style="left:' + left + '%;background:' +
+      colors[i % colors.length] + ';width:' + size + 'px;height:' + (size * 1.3) +
+      'px;animation-delay:' + delay + 's;animation-duration:' + dur + 's"></span>';
+  }
+  html += '<div class="msg">' + esc(msg) + '<br><button class="btn smallbtn" id="celebOk">' +
+    esc(L(STR.thanks)) + '</button></div>';
+  box.innerHTML = html;
+  box.classList.add('show');
+  var hide = function() { box.classList.remove('show'); box.innerHTML = ''; };
+  document.getElementById('celebOk').onclick = hide;
+  setTimeout(hide, 7000);
+}
+function checkCompletion(entry) {
+  var sec = entry.sec, part = entry.part;
+  var secPub = publishedOf(sec);
+  var partPub = part.books.filter(function(b) { return b.status === 'published'; });
+  if (secPub.length && readCount(secPub) === secPub.length &&
+      !STORE.celebrated['story:' + sec.id]) {
+    STORE.celebrated['story:' + sec.id] = 1; saveStore();
+    celebrate(secTitle(sec) + ' ' + L(STR.storylineDone));
+    return;
+  }
+  if (part.title_hi && partPub.length && readCount(partPub) === partPub.length &&
+      !STORE.celebrated['part:' + part.id]) {
+    STORE.celebrated['part:' + part.id] = 1; saveStore();
+    celebrate((curLang === 'hi' ? part.title_hi : part.title_en) + ' ' + L(STR.partDone));
+  }
+}
+function toggleRead(b) {
+  if (!b.pdf) return;
+  var entry = BOOKIDX[b.pdf];
+  if (STORE.read[b.pdf]) {
+    delete STORE.read[b.pdf];
+    if (entry) {
+      delete STORE.celebrated['story:' + entry.sec.id];
+      delete STORE.celebrated['part:' + entry.part.id];
+    }
+  } else {
+    STORE.read[b.pdf] = Date.now();
+    STORE.activity[b.pdf] = Date.now();
+    saveStore();
+    if (entry) checkCompletion(entry);
+    return;
+  }
+  saveStore();
+}
+function toggleWant(b) {
+  if (!b.pdf) return;
+  if (STORE.want[b.pdf]) delete STORE.want[b.pdf];
+  else STORE.want[b.pdf] = Date.now();
+  saveStore();
+}
+
+/* ---------- routing ---------- */
+function parseRoute() {
+  var h = location.hash.replace(/^#\/?/, '');
+  var seg = h.split('/');
+  if (seg[0] === 'storyline' && seg[1] && SECTIONS[seg[1]]) return {view: 'storyline', id: seg[1]};
+  if (seg[0] === 'myreading') return {view: 'myreading', filter: seg[1] || 'all'};
+  if (seg[0] === 'search') return {view: 'search', q: decodeURIComponent(seg.slice(1).join('/') || '')};
+  if (seg[0] === 'read' && seg.length > 1) {
+    var pdf = seg.slice(1).map(decodeURIComponent).join('/');
+    if (BOOKIDX[pdf]) return {view: 'read', entry: BOOKIDX[pdf]};
+  }
+  return {view: 'home'};
+}
+function render() {
+  if (!CATALOG) return;
+  if (readerCleanup) { readerCleanup(); readerCleanup = null; }
+  var r = parseRoute();
+  var app = document.getElementById('app');
+  if (r.view === 'storyline') app.innerHTML = storylineHTML(SECTIONS[r.id]);
+  else if (r.view === 'myreading') app.innerHTML = myReadingHTML(r.filter);
+  else if (r.view === 'search') app.innerHTML = searchHTML(r.q);
+  else if (r.view === 'read') { app.innerHTML = readerHTML(r.entry); wireReader(r.entry); }
+  else app.innerHTML = homeHTML();
+  if (r.view !== 'read') window.scrollTo(0, 0);
+}
+function setLang(lang) {
+  curLang = lang;
+  try { localStorage.setItem('site-lang', lang); } catch (e) {}
+  document.documentElement.lang = lang;
+  document.getElementById('langHi').classList.toggle('active', lang === 'hi');
+  document.getElementById('langEn').classList.toggle('active', lang === 'en');
+  document.getElementById('searchBox').placeholder = L(STR.searchPh);
+  if (CATALOG) { applyChrome(); render(); }
+}
+function applyChrome() {
+  document.getElementById('siteTitle').textContent = L(UI.title);
+  document.title = L(UI.title);
+  document.getElementById('footT').textContent = L(UI.footer);
+  document.getElementById('bylineT').textContent = L(UI.byline);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', function(ev) {
+  var t = ev.target;
+  var tgl = t.closest ? t.closest('[data-act]') : null;
+  if (tgl) {
+    ev.stopPropagation();
+    var e = BOOKIDX[tgl.getAttribute('data-pdf')];
+    if (e) {
+      if (tgl.getAttribute('data-act') === 'read') toggleRead(e.book);
+      else toggleWant(e.book);
+      render();
+    }
+    return;
+  }
+  var open = t.closest ? t.closest('[data-open]') : null;
+  if (open) { go('#/read/' + open.getAttribute('data-open').split('/').map(encodeURIComponent).join('/')); return; }
+  var sl = t.closest ? t.closest('[data-sl]') : null;
+  if (sl) { go('#/storyline/' + sl.getAttribute('data-sl')); return; }
+  if (t.closest && t.closest('[data-home]')) { go('#/'); return; }
+  var my = t.closest ? t.closest('[data-my]') : null;
+  if (my) { go('#/myreading/' + my.getAttribute('data-my')); return; }
+  var myf = t.closest ? t.closest('[data-myf]') : null;
+  if (myf) { go('#/myreading/' + myf.getAttribute('data-myf')); return; }
+  var sort = t.closest ? t.closest('[data-sort]') : null;
+  if (sort) { STORE.sort = sort.getAttribute('data-sort'); saveStore(); render(); return; }
+  var slf = t.closest ? t.closest('[data-slf]') : null;
+  if (slf) {
+    var r = parseRoute();
+    if (r.view === 'storyline') { slFilter[r.id] = slf.getAttribute('data-slf'); render(); }
+    return;
+  }
+  var jump = t.closest ? t.closest('[data-jump]') : null;
+  if (jump) {
+    var el = document.getElementById(jump.getAttribute('data-jump'));
+    if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
+    return;
+  }
+  if (t.id === 'shuffleBtn') {
+    var pick = pickTonight(tonightKey);
+    if (pick) { tonightKey = pick.book.pdf; render(); }
+  }
+});
+window.addEventListener('hashchange', render);
+document.getElementById('searchBox').addEventListener('keydown', function(ev) {
+  if (ev.key === 'Enter') {
+    var q = ev.target.value.trim();
+    if (q) go('#/search/' + encodeURIComponent(q));
+  }
+});
+
+/* ---------- catalog loading (cache + background revalidate) ---------- */
 function init(data) {
-  renderAll(data);
-  render(randomIdx());
-  document.getElementById('tonightSec').style.visibility = 'visible';
+  indexCatalog(data);
+  applyChrome();
+  render();
 }
 function refreshCatalog(text) {
   var data;
   try { data = JSON.parse(text); } catch (e) { return; }
-  var currentUrl = (curIdx >= 0 && BOOKS[curIdx]) ? readUrl(BOOKS[curIdx]) : null;
-  renderAll(data);
-  var keep = -1;
-  BOOKS.forEach(function(b, i) { if (readUrl(b) === currentUrl) keep = i; });
-  if (keep >= 0) { render(keep); }
-  else { render(randomIdx()); }
-  document.getElementById('tonightSec').style.visibility = 'visible';
+  indexCatalog(data);
+  applyChrome();
+  render();
 }
 function readCache() {
   try { return localStorage.getItem('site-catalog'); } catch (e) { return null; }
@@ -280,9 +948,14 @@ function writeCache(text) {
   try { localStorage.setItem('site-catalog', text); } catch (e) {}
 }
 function showError() {
-  document.getElementById('tDesc').textContent = 'कैटलॉग लोड नहीं हुआ। Could not load the catalog.';
-  document.getElementById('tonightSec').style.visibility = 'visible';
+  document.getElementById('app').innerHTML =
+    '<div class="empty">' + esc(L(STR.loadError)) + '</div>';
 }
+loadStore();
+document.documentElement.lang = curLang;
+document.getElementById('langHi').classList.toggle('active', curLang === 'hi');
+document.getElementById('langEn').classList.toggle('active', curLang === 'en');
+document.getElementById('searchBox').placeholder = L(STR.searchPh);
 if (window.CATALOG_DATA) {
   init(window.CATALOG_DATA);
 } else {
