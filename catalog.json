@@ -807,17 +807,17 @@
      "title_en": "Parashurama — a Story of Anger and Vows",
      "desc_hi": "राजाओं को जन्म ने नहीं, शक्ति और अहंकार ने भ्रष्ट किया — और योद्धा युवा राम के सामने झुकता है।",
      "desc_en": "Power and pride, not birth, corrupted the kings — and the warrior bows to young Ram.",
-     "meta_hi": "30 पृष्ठ · प्रकाशित 6 नवंबर 2026 · संस्करण 2",
-     "meta_en": "30 pages · Published 6 Nov 2026 · Version 2",
+     "meta_hi": "33 पृष्ठ · प्रकाशित 6 नवंबर 2026 · संस्करण 3",
+     "meta_en": "33 pages · Published 6 Nov 2026 · Version 3",
      "pdf": "books/parashurama-everyday-hindi.pdf",
      "status": "published",
-     "version": "2",
+     "version": 3,
      "published": "2026-11-06",
-     "sha256": "ab0a7e2238d9c4d850f9b70345103d2236d6103c58b104c34846c0cb5c96606e",
+     "sha256": "0810fd14e0c026cdfeea92800d9df03b8d65e63b7516ea774e8d7061a864cf0f",
      "reflowable": "reflowable/parashurama.html",
-     "reflowable_sha256": "58d0b5e59b45b6758769ef7c6cbd5b6fc043bdc6789be05436f29cdb99ec9ec0",
+     "reflowable_sha256": "f2f562180c12a7f446c53b3caaae523936868b67973961e044ca5fe8ece1a23c",
      "reflowable_en": "reflowable-en/parashurama.html",
-     "reflowable_en_sha256": "503186bdfedaef9ec7d58e5c1f5eca82ad26cf4ca289f6afcd5ab5cbdeeb0478",
+     "reflowable_en_sha256": "c38812e940bbc0c5874a566baaa0d9e3da50669074d29f7d22ce47e7ea35ab41",
      "painting": "images/paintings/parashurama.jpg"
     },
     {
@@ -3461,6 +3461,24 @@
      "reflowable_en": "reflowable-en/kavi-kalidasa.html",
      "reflowable_en_sha256": "0c3922de08f6ab0736aced3a13ee0151b3f0c0304a7096ee20d31af04c8cad0e",
      "painting": "images/paintings/kavi-kalidasa.jpg"
+    },
+    {
+     "title_hi": "गुलिगा — तुलुनाडु का भयंकर रक्षक",
+     "title_en": "Guliga — The Fierce Guardian of Tulunadu",
+     "desc_hi": "पंजुरली का भाई, तुलुनाडु का भयंकर रक्षक — परंपरा जैसा कहती है।",
+     "desc_en": "Panjurli’s brother, the fierce guardian of Tulunadu — as tradition tells it.",
+     "meta_hi": "24 पृष्ठ · प्रकाशित 15 दिसंबर 2026 · संस्करण 1",
+     "meta_en": "24 pages · Published 15 Dec 2026 · Version 1",
+     "pdf": "books/guliga-tulunadu-everyday-hindi.pdf",
+     "status": "published",
+     "version": 1,
+     "published": "2026-12-15",
+     "sha256": "752ea7674650790f37f34bc02683c0cc8a8e696fd05d8a67f68d187b099e310c",
+     "reflowable": "reflowable/guliga-tulunadu.html",
+     "reflowable_sha256": "297dbe2531c92f94fa7e592e54af1b7526d9504537f0e2713d96348ebeb21656",
+     "reflowable_en": "reflowable-en/guliga-tulunadu.html",
+     "reflowable_en_sha256": "d3e5dc9f9a8cc2fc7c83455808a0a19a3208f47ae5a58415be3b470a43c78f41",
+     "painting": "images/paintings/guliga-tulunadu.jpg"
     }
    ]
   },
