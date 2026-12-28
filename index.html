@@ -4,7 +4,7 @@
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5b1f24">
-<meta name="description" content="Stories of gods, gurus and history — Hindu, Sikh and Islamic traditions, in everyday Hindi and English.">
+<meta name="description" content="Stories of gods, gurus and history — Hindu, Sikh, Islamic and Christian traditions, in everyday Hindi and English.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="देवों की कहानियाँ">
@@ -49,6 +49,9 @@
   .chip b { font-weight:600; color:#5b1f24; }
   .chip.on { background:#f3e9d2; border-color:#c9a227; color:#5b1f24; }
   .chip .n { font-weight:400; opacity:.75; }
+  .relrow { flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding-bottom:.15rem; }
+  .relrow::-webkit-scrollbar { display:none; }
+  .relrow .chip { flex:0 0 auto; white-space:nowrap; }
   .sortwrap { margin-left:auto; display:flex; gap:.35rem; align-items:center; }
   .sortwrap .lbl { font-size:.78rem; color:#7a6a4f; }
   /* storyline shelf */
@@ -159,6 +162,15 @@ var BOOKIDX = {};         /* pdf -> {book, sec, part} */
 var curLang = 'hi';
 var tonightKey = null;    /* pdf of tonight pick */
 var slFilter = {};        /* storyline id -> filter */
+var relFilter = 'all';    /* religion filter for the home shelf */
+var RELIGIONS = [
+  {id:'all', sym:'', hi:'सभी', en:'All'},
+  {id:'hindu', sym:'ॐ', hi:'हिंदू', en:'Hindu'},
+  {id:'sikh', sym:'☬', hi:'सिख', en:'Sikh'},
+  {id:'islam', sym:'☪', hi:'इस्लाम', en:'Islam'},
+  {id:'christianity', sym:'✝', hi:'ईसाई', en:'Christianity'},
+  {id:'history', sym:'🏛', hi:'इतिहास', en:'History'}
+];
 var STATE_KEY = 'storybooks-state-v1';
 var STORE = {read:{}, want:{}, activity:{}, resume:{}, sort:'recent', celebrated:{}};
 
@@ -202,7 +214,7 @@ var STR = {
   tonightFrom:{hi:'आज रात की कहानी', en:'Tonight’s story'}
 };
 
-var SL_ORDER = ['ramayana','durga','vishnu','shiva','gods','festivals','temple-stories','devta-raja-rishi','sikh-gurus','islam','great-indians','christianity','archives'];
+var SL_ORDER = ['ramayana','ramayana-characters','durga','vishnu','shiva-and-gods','festivals','temple-stories','tulunadu-sages','ten-gurus','guru-nanak-stories','bhagats-bani-khalsa','quran-stories','history-of-islam','hadith-stories','life-of-jesus','parables','early-church','saints-witnesses','great-indians','archives'];
 var SL_DESC = {
   'ramayana':{hi:'वाल्मीकि की रामकथा — सात कांड, अध्याय दर अध्याय।', en:'Valmiki’s Rama-katha — seven kandas, chapter by chapter.'},
   'durga':{hi:'देवी दुर्गा की कथाएँ — महिषासुर से शुंभ-निशुंभ तक।', en:'Stories of Goddess Durga — from Mahishasura to Shumbha-Nishumbha.'},
@@ -216,19 +228,25 @@ var SL_DESC = {
   'islam':{hi:'इस्लाम का इतिहास और शिक्षाएँ, शुरुआत से आज तक।', en:'The history and teachings of Islam, from the beginning to today.'},
   'great-indians':{hi:'वीर, कवि, वैज्ञानिक और संत — सोने से पहले की कहानियाँ।', en:'Warriors, poets, scientists and saints — bedtime stories.'},
   'christianity':{hi:'यीशु, प्रेरित और संत — सोने से पहले की कहानियाँ।', en:'Jesus, the apostles and the saints — bedtime stories.'},
+  /* new storylines: fallback only — the catalog's desc_hi/desc_en win */
+  'ramayana-characters':{hi:'रामायण के पात्रों की अपनी-अपनी कथाएँ।', en:'The characters of the Ramayana, each in their own story.'},
+  'shiva-and-gods':{hi:'नीलकंठ, शिव-पार्वती और इंद्र की कथाएँ।', en:'Stories of Neelkanth, Shiva-Parvati and Indra.'},
+  'tulunadu-sages':{hi:'शुक्राचार्य, कालिदास और तुलुनाडु के रक्षकों की कथाएँ।', en:'Shukracharya, Kalidasa and the guardians of Tulunadu.'},
+  'ten-gurus':{hi:'दस गुरु, एक ज्योति — नानक से गोबिंद सिंह तक।', en:'Ten Gurus, one light — Nanak to Gobind Singh.'},
+  'guru-nanak-stories':{hi:'गुरु नानक की यात्राएँ और उनके साथी।', en:"Guru Nanak's journeys and his companions."},
+  'bhagats-bani-khalsa':{hi:'भगत, बाणी, शहीद और खालसा की कथाएँ।', en:'The Bhagats, Bani, the martyrs and the Khalsa.'},
+  'quran-stories':{hi:'क़ुरआन के पैग़ंबरों और मिसालों की कथाएँ।', en:'The prophets and parables of the Quran.'},
+  'history-of-islam':{hi:'इस्लाम का इतिहास और शिक्षाएँ, शुरुआत से आज तक।', en:'The history and teachings of Islam, from the beginning to today.'},
+  'hadith-stories':{hi:'हदीसों से ली गई कथाएँ।', en:'Stories from the hadith.'},
+  'life-of-jesus':{hi:'बैतलहम से स्वर्गारोहण तक — यीशु का जीवन।', en:'From Bethlehem to the Ascension — the life of Jesus.'},
+  'parables':{hi:'यीशु के दृष्टांत।', en:'The parables of Jesus.'},
+  'early-church':{hi:'पेंटेकोस्ट से पौलुस की यात्राओं तक।', en:"From Pentecost to Paul's journeys."},
+  'saints-witnesses':{hi:'सदियों के संतों और साक्षियों की कथाएँ।', en:'Saints and witnesses across the centuries.'},
   'archives':{hi:'पुराने संस्करण और संग्रह।', en:'Earlier editions and archive.'}
 };
-var FIXED_PARTS = {
-  'islam':[
-    {hi:'शुरुआत', en:'Beginnings', from:0, to:3},
-    {hi:'स्रोत और उत्तराधिकार', en:'Sources and Succession', from:3, to:6},
-    {hi:'साम्राज्य', en:'Empires', from:6, to:10},
-    {hi:'आज और शिक्षाएँ', en:'Today and Teachings', from:10, to:12}],
-  'sikh-gurus':[
-    {hi:'परिचय', en:'Overview', from:0, to:1},
-    {hi:'दस गुरु', en:'The Ten Gurus', from:1, to:11},
-    {hi:'शाश्वत गुरु', en:'The Eternal Guru', from:11, to:12}]
-};
+/* Subsets now come from each section's groups + book.group (see partsOf);
+   no storyline needs index-based fixed parts any more. */
+var FIXED_PARTS = {};
 var CHARACTERS = [
   ['राम','Rama'],['सीता','Sita'],['हनुमान','Hanuman'],['लक्ष्मण','Lakshmana'],
   ['रावण','Ravana'],['भरत','Bharata'],['दशरथ','Dasharatha'],['कैकेयी','Kaikeyi'],
@@ -260,6 +278,10 @@ function titleOf(b) { return curLang === 'hi' ? b.title_hi : unamp(b.title_en); 
 function descOf(b) { return curLang === 'hi' ? b.desc_hi : b.desc_en; }
 function metaOf(b) { return curLang === 'hi' ? b.meta_hi : b.meta_en; }
 function secTitle(s) { return curLang === 'hi' ? s.title_hi : unamp(s.title_en); }
+function secDesc(s) {
+  if (curLang === 'hi' ? s.desc_hi : s.desc_en) return curLang === 'hi' ? s.desc_hi : s.desc_en;
+  return L(SL_DESC[s.id] || {hi:'', en:''});
+}
 function readUrl(b) { return (curLang === 'en' && b.reflowable_en) ? b.reflowable_en : (b.reflowable || b.pdf); }
 function firstWord(hi) {
   var w = String(hi || '').trim().split(/\s+/)[0] || '';
@@ -545,7 +567,7 @@ function slCardHTML(sec) {
       : '<div class="tileword">' + esc(firstWord(sec.title_hi)) + '</div>') + '</div>' +
     '<div class="body"><h3>' + esc(secTitle(sec)) + '</h3>' +
     '<div class="sub">' + esc(curLang === 'hi' ? unamp(sec.title_en) : sec.title_hi) + '</div>' +
-    '<p class="desc">' + esc(L(SL_DESC[sec.id] || {hi:'', en:''})) + '</p>' +
+    '<p class="desc">' + esc(secDesc(sec)) + '</p>' +
     '<div class="counts">' + esc(counts) + progressBar(done, pub.length) + '</div>' +
     '</div></article>';
 }
@@ -561,7 +583,14 @@ function homeHTML() {
       '" data-sort="recent">' + esc(L(STR.sortRecent)) + '</button>' +
       '<button class="chip' + (STORE.sort === 'shelf' ? ' on' : '') +
       '" data-sort="shelf">' + esc(L(STR.sortShelf)) + '</button></span></div>';
-  html += '<div class="shelf">' + orderedSections().map(slCardHTML).join('') + '</div>';
+  html += '<div class="chiprow relrow">' + RELIGIONS.map(function(r) {
+    return '<button class="chip' + (relFilter === r.id ? ' on' : '') +
+      '" data-rel="' + r.id + '">' + (r.sym ? esc(r.sym) + ' ' : '') +
+      esc(L(r)) + '</button>';
+  }).join('') + '</div>';
+  html += '<div class="shelf">' + orderedSections()
+    .filter(function(s) { return relFilter === 'all' || s.religion === relFilter; })
+    .map(slCardHTML).join('') + '</div>';
   return html;
 }
 
@@ -602,7 +631,7 @@ function storylineHTML(sec) {
   var html = '<button class="backlink" data-home="1">' + esc(L(STR.back)) + '</button>';
   html += '<div class="slhead">' + coverHTML(hero, 'cover') + '<div>' +
     '<h2>' + esc(secTitle(sec)) + '</h2>' +
-    '<p>' + esc(L(SL_DESC[sec.id] || {hi:'', en:''})) + '</p>' +
+    '<p>' + esc(secDesc(sec)) + '</p>' +
     '<p class="small muted">' + pub.length + ' ' + esc(L(STR.books)) +
     (planned ? ' · ' + planned + ' ' + esc(L(STR.plannedN)) : '') +
     ' · ' + done + '/' + pub.length + ' ' + esc(L(STR.ofRead)) + '</p>' +
@@ -905,6 +934,8 @@ document.addEventListener('click', function(ev) {
   if (myf) { go('#/myreading/' + myf.getAttribute('data-myf')); return; }
   var sort = t.closest ? t.closest('[data-sort]') : null;
   if (sort) { STORE.sort = sort.getAttribute('data-sort'); saveStore(); render(); return; }
+  var rel = t.closest ? t.closest('[data-rel]') : null;
+  if (rel) { relFilter = rel.getAttribute('data-rel'); render(); return; }
   var slf = t.closest ? t.closest('[data-slf]') : null;
   if (slf) {
     var r = parseRoute();
